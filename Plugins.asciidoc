@@ -1,0 +1,47 @@
+= Plugins
+
+O WinnetouJs usa o npm para organizar seus plugins. 
+
+Um plugin winnetou deve conter "win-" em seu nome, por exemplo: "win-slidescreen".
+
+Instale o plugin normalmente como um pacote node dentro do seu projeto com
+
+----
+npm install win-slidescreen
+----
+
+Os plugins podem conter arquivos html de constructos, o wbr irá ler todos os plugins winnetou dentro da pasta node_modules e compilar junto com os constructos do seu projeto, fazendo um único bundle.
+
+== Usando plugins sem precisar compilar
+
+Para usar os plugins sem precisar compilar para ver as modificações, faça todos os imports usando os caminhos relativos. Se você fizer o import com ES6 referenciando apenas pelo node dos módulos irá funcionar apenas depois de compilar com o wbr.
+
+No seu entry JS (caso seu js esteja em './js'):
+[source,javascript]
+----
+import {
+  screenScroll,
+  slideScreen,
+} from "../node_modules/win-slidescreen/src/slideScreen.js";
+----
+
+No seu entry SASS (caso o sass esteja em './sass'):
+[source,css]
+----
+@import "../node_modules/win-slidescreen/src/slideScreen.scss";
+----
+
+== Criando um plugin
+
+Para criar um plugin você deve usar o export para exportar a função criada no seu js. Se for usar constructos, crie arquivos html e se precisar de folhas de estilos use o scss.
+
+Caso o seu js precise acessar as funções Winnetou faça o import usando o caminho relativo, lembrando que o winnetoujs exporta a classe através da variável "W":
+
+[source,javascript]
+----
+import { W } from "../../winnetoujs/src/_winnetouBase.js";
+----
+
+Após a criação publique no npm.
+
+

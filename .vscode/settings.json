@@ -1,0 +1,10 @@
+{
+    "workbench.colorCustomizations": {
+        "[DevPro High Contrast]": {
+            "editor.background": "#0f0e14"
+        },
+        "activityBar.background": "#043611",
+        "titleBar.activeBackground": "#064B18",
+        "titleBar.activeForeground": "#EFFEF3"
+    }
+}
